@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Pro – Your Partner in Academic Excellence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1535;
+      --navy2: #0f1f52;
+      --gold: #f0b429;
+      --gold2: #e09a10;
+      --white: #fff;
+      --offwhite: #f7f8fc;
+      --muted: #8a9bbf;
+      --text: #1a2340;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(10,21,53,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(240,180,41,0.2);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem; font-weight: 900; color: var(--gold);
+      display: flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .logo b { color: var(--white); font-weight: 900; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-btn { background: var(--gold) !important; color: var(--navy) !important; padding: 0.5rem 1.3rem; border-radius: 6px; font-weight: 700 !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--gold); border-radius: 2px; display: block; }
+
+    /* ===== HERO ===== */
+    #home {
+      position: relative; min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; overflow: hidden;
+      background: var(--navy);
+      padding-top: 72px;
+    }
+    .hero-img-wrap { position: relative; height: 100vh; overflow: hidden; }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .hero-img-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--navy) 0%, rgba(10,21,53,0.25) 60%, transparent 100%);
+    }
+    .hero-left { position: relative; z-index: 2; padding: 4rem 5% 4rem 7%; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(240,180,41,0.12); border: 1px solid rgba(240,180,41,0.35);
+      color: var(--gold); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 20px; margin-bottom: 1.8rem;
+      animation: fadeUp 0.5s ease both;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 4.5vw, 4.4rem);
+      font-weight: 900; color: var(--white); line-height: 1.07;
+      margin-bottom: 1.6rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-h1 em { color: var(--gold); font-style: italic; }
+    .hero-p {
+      font-size: 1.05rem; color: rgba(255,255,255,0.7);
+      line-height: 1.75; max-width: 440px; margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; margin-bottom: 3.5rem; }
+    .btn-gold { background: var(--gold); color: var(--navy); padding: 0.9rem 2.2rem; border-radius: 6px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,180,41,0.3); }
+    .btn-ghost { border: 1.5px solid rgba(240,180,41,0.45); color: var(--gold); padding: 0.9rem 2.2rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-ghost:hover { background: rgba(240,180,41,0.1); border-color: var(--gold); }
+    .hero-stats { display: flex; gap: 2.5rem; animation: fadeUp 0.6s 0.4s ease both; }
+    .hstat-n { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); }
+    .hstat-l { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+    .hstat-div { width: 1px; background: rgba(255,255,255,0.12); }
+
+    /* ===== TRUST STRIP ===== */
+    .trust-strip { background: var(--gold); color: var(--navy); padding: 1rem 5%; display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.88rem; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 6rem 5%; }
+    .sec-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.5vw, 2.9rem); font-weight: 900; line-height: 1.15; margin-bottom: 1rem; }
+    .sec-sub { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 480px; }
+    .sec-header { margin-bottom: 3.5rem; }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--offwhite); }
+    .services-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .svc-card { background: var(--white); border-radius: 14px; padding: 0; border: 1px solid #e8ecf5; transition: all 0.3s; position: relative; overflow: hidden; }
+    .svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(10,21,53,0.12); border-color: transparent; }
+    .svc-img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    .svc-body { padding: 1.4rem; }
+    .svc-icon-wrap { width: 44px; height: 44px; background: rgba(240,180,41,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .svc-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .svc-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+    .svc-bar { height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+    .svc-card:hover .svc-bar { transform: scaleX(1); }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--navy); color: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-imgs { position: relative; height: 520px; }
+    .about-img-main { position: absolute; left: 0; top: 0; width: 73%; height: 78%; object-fit: cover; border-radius: 16px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); }
+    .about-img-secondary { position: absolute; right: 0; bottom: 0; width: 52%; height: 52%; object-fit: cover; border-radius: 16px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); border: 4px solid var(--navy); }
+    .about-badge {
+      position: absolute; left: 55%; top: 46%; transform: translate(-50%, -50%);
+      background: var(--gold); color: var(--navy); border-radius: 50%; width: 96px; height: 96px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; z-index: 10;
+      box-shadow: 0 8px 32px rgba(240,180,41,0.45); border: 4px solid var(--navy);
+    }
+    .about-badge-n { font-size: 1.55rem; font-weight: 900; line-height: 1; }
+    .about-badge-l { font-size: 0.54rem; font-weight: 700; text-align: center; text-transform: uppercase; letter-spacing: 0.5px; }
+    .about-text .sec-title { color: var(--white); }
+    .about-text .sec-sub { color: rgba(255,255,255,0.6); max-width: 100%; }
+    .about-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .about-list li { display: flex; align-items: flex-start; gap: 0.9rem; font-size: 0.95rem; color: rgba(255,255,255,0.8); line-height: 1.5; }
+    .check { width: 22px; height: 22px; background: rgba(240,180,41,0.15); border: 1.5px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold); font-size: 0.65rem; margin-top: 1px; }
+
+    /* ===== PROCESS ===== */
+    #process { background: var(--white); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3rem; }
+    .step { text-align: center; padding: 2rem 1.5rem; background: var(--offwhite); border-radius: 14px; transition: all 0.3s; }
+    .step:hover { background: var(--navy); color: var(--white); transform: translateY(-4px); }
+    .step:hover .step-n { color: var(--gold); }
+    .step:hover .step-title { color: var(--white); }
+    .step:hover .step-desc { color: rgba(255,255,255,0.6); }
+    .step-n { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: rgba(10,21,53,0.08); line-height: 1; margin-bottom: 0.8rem; transition: color 0.3s; }
+    .step-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); transition: color 0.3s; }
+    .step-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; transition: color 0.3s; }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { background: var(--navy); color: var(--white); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testi-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.8rem; transition: border-color 0.3s; }
+    .testi-card:hover { border-color: rgba(240,180,41,0.3); }
+    .testi-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.8rem; }
+    .testi-text { font-size: 0.92rem; color: rgba(255,255,255,0.75); line-height: 1.65; margin-bottom: 1.2rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(240,180,41,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .testi-name { font-size: 0.88rem; font-weight: 700; color: var(--white); }
+    .testi-role { font-size: 0.77rem; color: var(--muted); }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--offwhite); }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: start; }
+    .contact-left h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--text); margin-bottom: 1rem; }
+    .contact-left p { color: var(--muted); line-height: 1.7; margin-bottom: 2rem; font-size: 0.95rem; }
+    .contact-img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem; }
+    .phone-cards { display: flex; flex-direction: column; gap: 0.8rem; }
+    .phone-card { display: flex; align-items: center; gap: 1rem; background: var(--white); border: 1px solid #e0e5f0; border-radius: 10px; padding: 1rem 1.2rem; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; transition: all 0.2s; }
+    .phone-card:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(240,180,41,0.15); transform: translateX(4px); }
+    .phone-card.wa { color: #128c4a; border-color: rgba(18,140,74,0.2); background: rgba(18,140,74,0.04); }
+    .phone-card.wa:hover { border-color: #128c4a; }
+    .form-box { background: var(--white); border-radius: 16px; padding: 2.5rem; box-shadow: 0 8px 40px rgba(10,21,53,0.08); border: 1px solid #e8ecf5; }
+    .form-box h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; margin-bottom: 1.5rem; color: var(--text); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .fg label { font-size: 0.8rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.5px; }
+    .fg input, .fg select, .fg textarea { border: 1.5px solid #e0e5f0; border-radius: 8px; padding: 0.75rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text); outline: none; transition: border-color 0.2s; background: var(--white); width: 100%; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--gold); }
+    .fg textarea { resize: vertical; min-height: 110px; }
+    .form-submit-btn { width: 100%; background: var(--navy); color: var(--white); border: none; border-radius: 8px; padding: 1rem; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+    .form-submit-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-1px); }
+    .form-ok { display: none; text-align: center; padding: 2rem; }
+    .form-ok .ok-icon { font-size: 3rem; display: block; margin-bottom: 0.8rem; }
+    .form-ok h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .form-ok p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: 2.5rem 5%; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--gold); }
+    .footer-logo b { color: var(--white); }
+
+    /* ===== WHATSAPP WIDGET ===== */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    .wa-bubble {
+      background: #25d366; color: var(--white);
+      width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .wa-bubble:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+    .wa-bubble svg { width: 32px; height: 32px; fill: white; }
+    .wa-tooltip {
+      background: var(--navy); color: var(--white);
+      padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.82rem;
+      font-weight: 600; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      animation: fadeUp 0.3s ease both;
+    }
+    .wa-pulse {
+      position: absolute; top: 0; right: 0;
+      width: 16px; height: 16px; background: var(--gold);
+      border-radius: 50%; border: 2px solid white;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(240,180,41,0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(240,180,41,0); }
+      100% { box-shadow: 0 0 0 0 rgba(240,180,41,0); }
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .services-wrap { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      #home { grid-template-columns: 1fr; }
+      .hero-img-wrap { display: none; }
+      .hero-left { padding: 3rem 5%; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-imgs { height: 340px; }
+      .contact-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .services-wrap { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .frow { grid-template-columns: 1fr; }
+      .trust-strip { gap: 1.2rem; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; background: rgba(10,21,53,0.98); flex-direction: column; padding: 1.5rem 5%; gap: 1rem; border-bottom: 1px solid rgba(240,180,41,0.15); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="logo">🎓 Project <b>Pro</b></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#contact" class="nav-btn">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <div class="hero-pill">✦ Academic Excellence Partner</div>
+    <h1 class="hero-h1">Your Research,<br/><em>Done Right.</em></h1>
+    <p class="hero-p">Project Pro delivers expert academic support — from research proposals to full dissertations — with plagiarism-free, professionally referenced work you can trust.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-gold">Get Started Today →</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hstat-n">100%</div><div class="hstat-l">Plagiarism-Free</div></div>
+      <div class="hstat-div"></div>
+      <div><div class="hstat-n">500+</div><div class="hstat-l">Projects Done</div></div>
+      <div class="hstat-div"></div>
+      <div><div class="hstat-n">24/7</div><div class="hstat-l">Support</div></div>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=85&auto=format&fit=crop" alt="Students studying together"/>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><span>✅</span> Plagiarism-Free Work</div>
+  <div class="trust-item"><span>🔒</span> 100% Confidential</div>
+  <div class="trust-item"><span>⏱️</span> On-Time Delivery</div>
+  <div class="trust-item"><span>🔄</span> Free Revisions</div>
+  <div class="trust-item"><span>📊</span> SPSS & Smart-PLS Experts</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-header">
+    <div class="sec-label">What We Offer</div>
+    <h2 class="sec-title">Our Services</h2>
+    <p class="sec-sub">Full academic support from the first idea to the final submitted document.</p>
+  </div>
+  <div class="services-wrap">
+
+    <div class="svc-card reveal">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80&auto=format&fit=crop" alt="Research writing"/>
+      <div class="svc-bar"></div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">🎓</div>
+        <h3>Undergraduate & Master's Research Projects</h3>
+        <p>Full project support from concept to completion — structured, researched, and professionally written.</p>
+      </div>
+    </div>
+
+    <div class="svc-card reveal">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&q=80&auto=format&fit=crop" alt="Proposal writing"/>
+      <div class="svc-bar"></div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">✍️</div>
+        <h3>Proposal Writing & Topic Selection</h3>
+        <p>We help you choose the right topic and craft a compelling proposal that gets approved fast.</p>
+      </div>
+    </div>
+
+    <div class="svc-card reveal">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80&auto=format&fit=crop" alt="Data analysis charts"/>
+      <div class="svc-bar"></div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">📈</div>
+        <h3>Data Analysis (SPSS, Smart-PLS, Excel)</h3>
+        <p>Expert statistical analysis with clear interpretation and professionally presented results.</p>
+      </div>
+    </div>
+
+    <div class="svc-card reveal">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80&auto=format&fit=crop" alt="Academic documents"/>
+      <div class="svc-bar"></div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">🛡️</div>
+        <h3>Plagiarism-Free & Proper Referencing</h3>
+        <p>Every deliverable is original, properly referenced, and runs clean on plagiarism checkers.</p>
+      </div>
+    </div>
+
+    <div class="svc-card reveal">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=600&q=80&auto=format&fit=crop" alt="Survey questionnaire design"/>
+      <div class="svc-bar"></div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">📋</div>
+        <h3>Questionnaire Design</h3>
+        <p>Well-structured, validated survey instruments tailored to your research objectives.</p>
+      </div>
+    </div>
+
+    <div class="svc-card reveal">
+      <img class="svc-img" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=80&auto=format&fit=crop" alt="Library books"/>
+      <div class="svc-bar"></div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">📚</div>
+        <h3>Literature Review & Referencing</h3>
+        <p>Thorough literature reviews with proper APA, MLA, Harvard, or Chicago referencing.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-imgs reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&q=85&auto=format&fit=crop" alt="Students collaborating"/>
+      <img class="about-img-secondary" src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=500&q=85&auto=format&fit=crop" alt="Writing research"/>
+      <div class="about-badge">
+        <div class="about-badge-n">A+</div>
+        <div class="about-badge-l">Quality<br/>Guaranteed</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="sec-label">About Us</div>
+      <h2 class="sec-title" style="color:var(--white)">Your Partner in Academic Excellence</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,0.6); max-width:100%">Project Pro is a dedicated academic support service helping undergraduate and postgraduate students achieve their research goals with expertise, professionalism, and integrity.</p>
+      <ul class="about-list">
+        <li><span class="check">✓</span> Expert team across multiple disciplines and research methodologies</li>
+        <li><span class="check">✓</span> 100% original, plagiarism-free work with proper citations</li>
+        <li><span class="check">✓</span> Confidential service — your privacy is completely protected</li>
+        <li><span class="check">✓</span> On-time delivery, no matter how tight the deadline</li>
+        <li><span class="check">✓</span> Affordable pricing tailored to student budgets</li>
+        <li><span class="check">✓</span> Free revisions until you are fully satisfied</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="sec-header" style="text-align:center">
+    <div class="sec-label" style="text-align:center">Simple Steps</div>
+    <h2 class="sec-title">How It Works</h2>
+    <p class="sec-sub" style="margin:0 auto">Getting help has never been easier. Four simple steps to your finished project.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal"><div class="step-n">01</div><div class="step-icon">📞</div><div class="step-title">Contact Us</div><div class="step-desc">Reach out via phone, WhatsApp, or our contact form with your project details.</div></div>
+    <div class="step reveal"><div class="step-n">02</div><div class="step-icon">🗂️</div><div class="step-title">Share Details</div><div class="step-desc">Send your topic, deadline, level of study, and any specific guidelines or requirements.</div></div>
+    <div class="step reveal"><div class="step-n">03</div><div class="step-icon">⚡</div><div class="step-title">We Get to Work</div><div class="step-desc">Our experts research, write, and analyse — delivering high-quality, well-referenced work.</div></div>
+    <div class="step reveal"><div class="step-n">04</div><div class="step-icon">🎓</div><div class="step-title">Receive & Submit</div><div class="step-desc">Receive your completed project on time. Request revisions if needed — we've got you.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--navy); color:var(--white); padding:6rem 5%">
+  <div class="sec-header" style="text-align:center">
+    <div class="sec-label" style="text-align:center">Happy Clients</div>
+    <h2 class="sec-title" style="color:var(--white); text-align:center">What Students Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Project Pro saved my final year! My research project was well structured, properly referenced and submitted on time. Highly recommend."</div>
+      <div class="testi-author"><div class="testi-avatar">👩‍🎓</div><div><div class="testi-name">Abena K.</div><div class="testi-role">BSc Business Administration</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The data analysis they did with SPSS was perfect. Clear interpretation, great presentation, and delivered before my deadline. Exceptional service."</div>
+      <div class="testi-author"><div class="testi-avatar">👨‍🎓</div><div><div class="testi-name">Kwame A.</div><div class="testi-role">MBA Student</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"My proposal was approved on the first submission. The topic they helped me select was spot on. Professional, confidential, and affordable."</div>
+      <div class="testi-author"><div class="testi-avatar">👩‍💼</div><div><div class="testi-name">Esi M.</div><div class="testi-role">MSc Public Health</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-header">
+    <div class="sec-label">Get In Touch</div>
+    <h2 class="sec-title">Contact Us</h2>
+    <p class="sec-sub">Ready to get started? Fill the form or call us directly — we respond fast.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <img class="contact-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80&auto=format&fit=crop" alt="Student consultation"/>
+      <h3>Call or WhatsApp Us</h3>
+      <p>We're available to discuss your project needs. Call or send us a WhatsApp message anytime.</p>
+      <div class="phone-cards">
+        <a href="tel:0593812227" class="phone-card"><span>📞</span> 0593 812 227</a>
+        <a href="tel:0508429654" class="phone-card"><span>📞</span> 0508 429 654</a>
+        <a href="https://wa.me/233593812227" target="_blank" class="phone-card wa"><span>💬</span> Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="form-box reveal">
+      <h3>Send Us a Message</h3>
+      <form id="cForm" action="https://formspree.io/f/myknknvj" method="POST" onsubmit="submitForm(event)">
+        <div class="frow">
+          <div class="fg"><label>Full Name</label><input type="text" name="name" placeholder="Your name" required/></div>
+          <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="Your number" required/></div>
+        </div>
+        <div class="fg"><label>Service Needed</label>
+          <select name="service" required>
+            <option value="" disabled selected>Select a service…</option>
+            <option>Undergraduate Research Project</option>
+            <option>Master's Research Project</option>
+            <option>Proposal Writing & Topic Selection</option>
+            <option>Data Analysis (SPSS / Smart-PLS / Excel)</option>
+            <option>Questionnaire Design</option>
+            <option>Literature Review & Referencing</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Project Details</label><textarea name="message" placeholder="Describe your topic, deadline, level of study, and any specific requirements…" required></textarea></div>
+        <button type="submit" class="form-submit-btn">Send Message →</button>
+      </form>
+      <div class="form-ok" id="formOk">
+        <span class="ok-icon">✅</span>
+        <h4>Message Received!</h4>
+        <p>We'll get back to you very shortly. Thank you for reaching out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-tooltip" id="waTooltip">Chat with us on WhatsApp 👋</div>
+  <a href="https://wa.me/233593812227" target="_blank" class="wa-bubble" style="position:relative">
+    <div class="wa-pulse"></div>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Project <b>Pro</b></div>
+    <p>© 2025 Project Pro · Your Partner in Academic Excellence</p>
+    <p>📞 0593 812 227 &nbsp;|&nbsp; 0508 429 654</p>
+  </div>
+</footer>
+
+<script>
+  async function submitForm(e) {
+    e.preventDefault();
+    const form = document.getElementById('cForm');
+    const btn = form.querySelector('.form-submit-btn');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('formOk').style.display = 'block';
+      } else {
+        btn.textContent = 'Failed — try again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Error — try again';
+      btn.disabled = false;
+    }
+  }
+
+  // Hide WhatsApp tooltip after 4s
+  setTimeout(() => {
+    const t = document.getElementById('waTooltip');
+    if (t) t.style.display = 'none';
+  }, 4000);
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  }));
+</script>
+</body>
+</html>
